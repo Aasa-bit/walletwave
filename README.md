@@ -29,6 +29,7 @@ lib/
 │   └── transaction_tile.dart    # Reusable ListTile widget with category icons
 └── main.dart                    # App entry point and theme configuration
 
+```
 
 🛠️ Tech Stack & Packages
 Framework: Flutter & Dart
