@@ -31,25 +31,26 @@ lib/
 
 ```
 
-🛠️ Tech Stack & Packages
-Framework: Flutter & Dart
+## 🛠️ Tech Stack & Packages
 
-Icons: font_awesome_flutter
+- **Framework:** Flutter & Dart
+- **Icons:** [`font_awesome_flutter`](https://pub.dev/packages/font_awesome_flutter)
 
-🚀 Getting Started
-Clone the repository:
+## 🚀 Getting Started
 
-Bash
-git clone [https://github.com/Aasa-bit/walletwave.git](https://github.com/Aasa-bit/walletwave.git)
-Navigate to the project directory:
-
-Bash
-cd walletwave
-Install dependencies:
-
-Bash
-flutter pub get
-Run the app:
-
-Bash
-flutter run
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Aasa-bit/walletwave.git](https://github.com/Aasa-bit/walletwave.git)
+   ```
+2. **Navigate to the project directory:**
+   ```bash
+   cd walletwave
+   ```
+3. **Install dependencies:**
+   ```bash
+   flutter pub get
+   ```
+4. **Run the app:**
+   ```bash
+   flutter run
+   ```
