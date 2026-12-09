@@ -8,15 +8,12 @@ A modern, clean personal finance dashboard built with Flutter to track total bal
 
 ## ✨ Features
 
-- **Dynamic Balance Card:** Automatically calculates total balance, income, and expenses from the transaction list using Dart's `.fold()` method.
-- **Custom Geometric UI:** Features a modern indigo color palette (`#4F46E5`), subtle `CustomPainter` background accents, frosted summary pills, and soft shadows.
-- **Category Breakdown Chips:** Horizontally scrollable chips displaying the exact number of transactions in each category.
-- **Categorized Transaction List:** Displays transactions using `SliverList.builder` inside a `CustomScrollView`, featuring:
-  - Reusable custom `TransactionTile` widgets.
-  - Dynamic Font Awesome category icons.
-  - Formatted transaction dates.
-  - Color-coded Indian Rupee (`₹`) amounts.
-- **Modular Architecture:** Organized codebase with a clear separation of data models, mock data, screens, and reusable UI components.
+- **Dynamic Balance Card:** Automatically computes total balance, total income, and total expenses directly from the transaction list using Dart's `.fold()` method.
+- **Custom Geometric UI:** Built with an indigo color palette (`#4F46E5`), subtle `CustomPainter` background accents, frosted summary pills, and soft shadows.
+- **Category Breakdown Chips:** Horizontal scrollable chips above the transaction list showing the exact count of transactions per category.
+- **Categorized Transaction List:** Displays transactions using `SliverList.builder` inside a `CustomScrollView` with a custom `TransactionTile` (`ListTile`), dynamic FontAwesome category icons, formatted dates, and color-coded Indian Rupee (`₹`) amounts.
+- **Modular Architecture:** Clean separation between data models, mock data, screens, and reusable UI widgets.
+
 
 ## 📂 Project Structure
 
