@@ -1,8 +1,6 @@
 # WalletWave 💸
 
-A modern, clean personal finance dashboard built with **Flutter** to track your total balance, income, and expenses at a glance.
-
-Developed as part of the **Week 1 milestone** for the **SkillMe Flutter Internship**.
+A modern, clean personal finance dashboard built with Flutter to track total balance, income, and expenses at a glance. Developed as part of the Week 1 milestone for the **SkillMe** Flutter Internship.
 
 ## 📱 Screenshot
 
@@ -67,5 +65,3 @@ flutter pub get
 ```bash
 flutter run
 ```
-
----
