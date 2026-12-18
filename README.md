@@ -3,6 +3,7 @@
 A modern personal finance dashboard built with Flutter to track balance, income, expenses, and transactions in real time. Developed as part of the **SkillMe** Flutter Internship (Week 1 foundation + Week 2 interactive workflows).
 
 ## 📱 Screenshot
+![WalletWave Dashboard](assets/screenshot.png)
 
 ## ✨ Features
 
