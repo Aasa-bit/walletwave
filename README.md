@@ -1,41 +1,51 @@
 # WalletWave 💸
 
-A modern, clean personal finance dashboard built with Flutter to track total balance, income, and expenses at a glance. Developed as part of the Week 1 milestone for the **SkillMe** Flutter Internship.
+A modern personal finance dashboard built with Flutter to track balance, income, expenses, and transactions in real time. Developed as part of the **SkillMe** Flutter Internship (Week 1 foundation + Week 2 interactive workflows).
 
 ## 📱 Screenshot
 
-![WalletWave Dashboard](assets/screenshot.png)
-
 ## ✨ Features
 
-- **Dynamic Balance Card:** Automatically computes total balance, total income, and total expenses directly from the transaction list using Dart's `.fold()` method.
-- **Custom Geometric UI:** Built with an indigo color palette (`#4F46E5`), subtle `CustomPainter` background accents, frosted summary pills, and soft shadows.
-- **Category Breakdown Chips:** Horizontal scrollable chips above the transaction list showing the exact count of transactions per category.
-- **Categorized Transaction List:** Displays transactions using `SliverList.builder` inside a `CustomScrollView` with a custom `TransactionTile` (`ListTile`), dynamic FontAwesome category icons, formatted dates, and color-coded Indian Rupee (`₹`) amounts.
-- **Modular Architecture:** Clean separation between data models, mock data, screens, and reusable UI widgets.
+### Week 1 — Dashboard Foundation
 
+* **Dynamic Balance Card:** Computes total balance, total income, and total expenses directly from the transaction list using Dart's `.fold()`.
+* **Custom Geometric UI:** Indigo-driven palette (`#4F46E5`), subtle `CustomPainter` accents, summary pills, and soft shadows.
+* **Category Breakdown Chips:** Horizontally scrollable chips displaying transaction counts per category.
+* **Transaction List:** `SliverList.builder` inside a `CustomScrollView` with `TransactionTile`, FontAwesome category icons, formatted dates, and currency amounts.
+* **Modular Architecture:** Separation of models, sample data, screens, and reusable widgets.
+
+### Week 2 — Interactive Transactions
+
+* **Add & Edit Form:** Dedicated form screen with validation (`TextFormField`), category selection, income/expense toggle, and `showDatePicker`.
+* **In-Place Editing:** Tap any transaction to edit it using its original index without creating duplicates.
+* **Swipe-to-Delete + Undo:** `Dismissible` rows with a transparent track, trash icon feedback, and a floating `SnackBar` with **Undo** that restores the item to its original position.
+* **Live Search Bar:** Extracted `TransactionSearchBar` widget for real-time title filtering, centered icon alignment, clear button, and outside-tap unfocus (`onTapOutside`).
+* **Safe Filtered Actions:** Preserves original list indices and live totals when searching, editing, or deleting.
 
 ## 📂 Project Structure
 
 ```text
 lib/
 ├── data/
-│   └── transactions_data.dart   # Sample transaction data
+│   └── transactions_data.dart       # Sample transaction data
 ├── models/
-│   └── transaction.dart         # Transaction data model
+│   └── transaction.dart             # Transaction data model
 ├── screens/
-│   └── dashboard_screen.dart    # Main dashboard screen
+│   ├── add_transaction_screen.dart  # Add & edit transaction form
+│   └── dashboard_screen.dart        # Main stateful dashboard
 ├── widgets/
-│   ├── balance_card.dart        # Gradient balance card with CustomPainter
-│   └── transaction_tile.dart   # Reusable transaction list item
-└── main.dart                    # App entry point and theme configuration
+│   ├── balance_card.dart            # Gradient balance card with CustomPainter
+│   ├── transaction_search_bar.dart  # Reusable live search bar widget
+│   └── transaction_tile.dart        # Reusable transaction list item
+└── main.dart                        # App entry point and theme configuration
+
 ```
 
 ## 🛠️ Tech Stack & Packages
 
-- **Framework:** Flutter
-- **Language:** Dart
-- **Icons:** [font_awesome_flutter](https://pub.dev/packages/font_awesome_flutter)
+* **Framework:** Flutter
+* **Language:** Dart
+* **Icons:** [font_awesome_flutter](https://pub.dev/packages/font_awesome_flutter)
 
 ## 🚀 Getting Started
 
@@ -43,22 +53,26 @@ lib/
 
 ```bash
 git clone https://github.com/Aasa-bit/walletwave.git
+
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
 cd walletwave
+
 ```
 
 ### 3. Install dependencies
 
 ```bash
 flutter pub get
+
 ```
 
 ### 4. Run the application
 
 ```bash
 flutter run
+
 ```
