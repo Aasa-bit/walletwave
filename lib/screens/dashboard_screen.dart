@@ -1,29 +1,146 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:walletwave/models/transaction.dart';
 import 'package:walletwave/widgets/balance_card.dart';
 
+import 'add_transaction_screen.dart';
 import '../data/transactions_data.dart';
+import '../widgets/transaction_search_bar.dart';
 import '../widgets/transaction_tile.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
   @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  late List<Transaction> _transactions;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _transactions = List.from(transactions);
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openTransactionForm({
+    Transaction? transaction,
+    int? index,
+  }) async {
+    final result = await Navigator.push<Transaction>(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            AddTransactionScreen(existingTransaction: transaction),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+
+    setState(() {
+      if (index == null) {
+        _transactions.insert(0, result);
+      } else {
+        _transactions[index] = result;
+      }
+    });
+  }
+
+  void _deleteTransaction(Transaction transaction) {
+    final removedIndex = _transactions.indexOf(transaction);
+    if (removedIndex == -1) return;
+
+    setState(() {
+      _transactions.removeAt(removedIndex);
+    });
+
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: const Color(0xFF1E1B4B).withValues(alpha: 0.9),
+        elevation: 4,
+        margin: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        duration: const Duration(seconds: 4),
+        content: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEF4444).withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const FaIcon(
+                FontAwesomeIcons.trashCan,
+                color: Color(0xFFFCA5A5),
+                size: 13,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Deleted "${transaction.title}"',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+        action: SnackBarAction(
+          label: 'Undo',
+          textColor: const Color(0xFFA5B4FC),
+          onPressed: () {
+            setState(() {
+              _transactions.insert(removedIndex, transaction);
+            });
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final totalIncome = transactions
+    final totalIncome = _transactions
         .where((transaction) => !transaction.isExpense)
         .fold<double>(0, (sum, transaction) => sum + transaction.amount);
 
-    final totalExpenses = transactions
+    final totalExpenses = _transactions
         .where((transaction) => transaction.isExpense)
         .fold<double>(0, (sum, transaction) => sum + transaction.amount);
 
     final balance = totalIncome - totalExpenses;
     final Map<String, int> categoryCounts = {};
-    for (final t in transactions) {
+    for (final t in _transactions) {
       categoryCounts[t.category] = (categoryCounts[t.category] ?? 0) + 1;
     }
     final categories = categoryCounts.entries.toList();
+
+    final filteredTransactions = _searchQuery.trim().isEmpty
+        ? _transactions
+        : _transactions
+              .where(
+                (t) => t.title.toLowerCase().contains(
+                  _searchQuery.trim().toLowerCase(),
+                ),
+              )
+              .toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -41,7 +158,6 @@ class DashboardScreen extends StatelessWidget {
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
                 color: Color(0xFF1E1B4B),
-                // letterSpacing: -0.5,
               ),
             ),
           ],
@@ -90,9 +206,7 @@ class DashboardScreen extends StatelessWidget {
                     totalExpenses: totalExpenses,
                     balance: balance,
                   ),
-
                   const SizedBox(height: 20),
-
                   SizedBox(
                     height: 38,
                     child: ListView.separated(
@@ -159,7 +273,23 @@ class DashboardScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
+                  TransactionSearchBar(
+                    controller: _searchController,
+                    hasQuery: _searchQuery.isNotEmpty,
+                    onChanged: (value) {
+                      setState(() {
+                        _searchQuery = value;
+                      });
+                    },
+                    onClear: () {
+                      _searchController.clear();
+                      setState(() {
+                        _searchQuery = '';
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -182,7 +312,7 @@ class DashboardScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          '${transactions.length} items',
+                          '${filteredTransactions.length} items',
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -197,7 +327,7 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
           ),
-          if (transactions.isEmpty)
+          if (filteredTransactions.isEmpty)
             SliverFillRemaining(
               hasScrollBody: false,
               child: Center(
@@ -210,16 +340,20 @@ class DashboardScreen extends StatelessWidget {
                         color: const Color(0xFFEEF2FF),
                         borderRadius: BorderRadius.circular(18),
                       ),
-                      child: const FaIcon(
-                        FontAwesomeIcons.receipt,
+                      child: FaIcon(
+                        _searchQuery.isEmpty
+                            ? FontAwesomeIcons.receipt
+                            : FontAwesomeIcons.magnifyingGlass,
                         size: 26,
-                        color: Color(0xFF4F46E5),
+                        color: const Color(0xFF4F46E5),
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'No transactions yet',
-                      style: TextStyle(
+                    Text(
+                      _searchQuery.isEmpty
+                          ? 'No transactions yet'
+                          : 'No matching transactions',
+                      style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: Color(0xFF1E1B4B),
@@ -233,19 +367,73 @@ class DashboardScreen extends StatelessWidget {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
               sliver: SliverList.builder(
-                itemCount: transactions.length,
+                itemCount: filteredTransactions.length,
                 itemBuilder: (context, index) {
-                  final transaction = transactions[index];
-                  return TransactionTile(
-                    transaction: transaction,
-                    onTap: () {
-                      // TODO : Details
-                    },
+                  final transaction = filteredTransactions[index];
+                  final originalIndex = _transactions.indexOf(transaction);
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Dismissible(
+                      key: ObjectKey(transaction),
+                      direction: DismissDirection.endToStart,
+                      background: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        alignment: Alignment.centerRight,
+                        color: Colors.transparent,
+                        child: Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEF4444)
+                                .withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          alignment: Alignment.center,
+                          child: const FaIcon(
+                            FontAwesomeIcons.trashCan,
+                            color: Color(0xFFEF4444),
+                            size: 16,
+                          ),
+                        ),
+                      ),
+                      onDismissed: (_) {
+                        _deleteTransaction(transaction);
+                      },
+                      child: TransactionTile(
+                        transaction: transaction,
+                        onTap: () => _openTransactionForm(
+                          transaction: transaction,
+                          index: originalIndex,
+                        ),
+                      ),
+                    ),
                   );
                 },
               ),
             ),
         ],
+      ),
+      floatingActionButton: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF4F46E5).withValues(alpha: 0.32),
+              blurRadius: 16,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: FloatingActionButton(
+          onPressed: () => _openTransactionForm(),
+          backgroundColor: const Color(0xFF4F46E5),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: const FaIcon(FontAwesomeIcons.plus, size: 18),
+        ),
       ),
     );
   }

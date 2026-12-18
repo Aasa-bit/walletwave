@@ -107,18 +107,15 @@ class _CardPatternPainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.04)
       ..style = PaintingStyle.fill;
 
-    // 1. رسم أقواس متداخلة في الزاوية العلوية اليمنى
     final topRightCenter = Offset(size.width * 0.92, size.height * 0.12);
     canvas.drawCircle(topRightCenter, 65, fillPaint);
     canvas.drawCircle(topRightCenter, 95, strokePaint);
     canvas.drawCircle(topRightCenter, 130, strokePaint);
 
-    // 2. رسم قوس ناعم في الزاوية السفلية اليسرى
     final bottomLeftCenter = Offset(size.width * 0.1, size.height * 1.15);
     canvas.drawCircle(bottomLeftCenter, 90, fillPaint);
     canvas.drawCircle(bottomLeftCenter, 120, strokePaint);
 
-    // 3. شبكة نقاط خفيفة (Dot Matrix) في الأعلى والوسط
     final dotPaint = Paint()
       ..color = Colors.white.withValues(alpha: 0.08)
       ..style = PaintingStyle.fill;

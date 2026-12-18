@@ -67,6 +67,7 @@ class TransactionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isExpense = transaction.isExpense;
+
     final statusColor = isExpense
         ? const Color.fromRGBO(255, 121, 121, 1)
         : const Color.fromRGBO(65, 208, 151, 1);
@@ -77,7 +78,6 @@ class TransactionTile extends StatelessWidget {
         '${transaction.date.year}';
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
@@ -90,92 +90,106 @@ class TransactionTile extends StatelessWidget {
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: ListTile(
-          onTap: onTap,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
-          splashColor: const Color(0xFF4F46E5).withValues(alpha: 0.06),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 6,
-          ),
-          horizontalTitleGap: 14,
-          leading: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: const Color(0xFF4F46E5).withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(
-                color: const Color(0xFF4F46E5).withValues(alpha: 0.15),
+
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Material(
+          color: Colors.white,
+          child: ListTile(
+            onTap: onTap,
+
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+            ),
+
+            splashColor: const Color(0xFF4F46E5).withValues(alpha: 0.06),
+
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 6,
+            ),
+
+            horizontalTitleGap: 14,
+
+            leading: Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: const Color(0xFF4F46E5).withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(15),
+                border: Border.all(
+                  color: const Color(0xFF4F46E5).withValues(alpha: 0.15),
+                ),
+              ),
+              alignment: Alignment.center,
+              child: FaIcon(
+                _getCategoryIcon(transaction.category, isExpense),
+                size: 17,
+                color: const Color(0xFF4F46E5),
               ),
             ),
-            alignment: Alignment.center,
-            child: FaIcon(
-              _getCategoryIcon(transaction.category, isExpense),
-              size: 17,
-              color: const Color(0xFF4F46E5),
-            ),
-          ),
-          title: Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Text(
-              transaction.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF1E1B4B),
-                letterSpacing: -0.2,
+
+            title: Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                transaction.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1E1B4B),
+                  letterSpacing: -0.2,
+                ),
               ),
             ),
-          ),
-          subtitle: Row(
-            children: [
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFEEF2FF),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    transaction.category,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      color: Color(0xFF4F46E5),
-                      fontWeight: FontWeight.w600,
+
+            subtitle: Row(
+              children: [
+                Flexible(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEEF2FF),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      transaction.category,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: Color(0xFF4F46E5),
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                formattedDate,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey.shade500,
-                  fontWeight: FontWeight.w500,
+
+                const SizedBox(width: 8),
+
+                Text(
+                  formattedDate,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey.shade500,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
+              ],
+            ),
+
+            trailing: Text(
+              '${isExpense ? '-' : '+'} ₹${transaction.amount.toStringAsFixed(2)}',
+              style: TextStyle(
+                fontSize: 14.5,
+                color: statusColor,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
-            ],
-          ),
-          trailing: Text(
-            '${isExpense ? '-' : '+'} ₹${transaction.amount.toStringAsFixed(2)}',
-            style: TextStyle(
-              fontSize: 14.5,
-              color: statusColor,
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ),
