@@ -1,9 +1,10 @@
 # WalletWave 💸
 
-A modern personal finance dashboard built with Flutter to track balance, income, expenses, and transactions in real time. Developed as part of the **SkillMe** Flutter Internship (Week 1 foundation + Week 2 interactive workflows).
+A modern personal finance dashboard built with Flutter to track balance, income, expenses, and transactions in real time. Developed as part of the **SkillMe** Flutter Internship (Week 1 foundation + Week 2 interactive workflows + Week 3 local persistence).
 
 ## 📱 Screenshot
 ![WalletWave Dashboard](assets/screenshot.png)
+
 
 ## ✨ Features
 
@@ -23,12 +24,18 @@ A modern personal finance dashboard built with Flutter to track balance, income,
 * **Live Search Bar:** Extracted `TransactionSearchBar` widget for real-time title filtering, centered icon alignment, clear button, and outside-tap unfocus (`onTapOutside`).
 * **Safe Filtered Actions:** Preserves original list indices and live totals when searching, editing, or deleting.
 
+### Week 3 — Local Persistence & Startup Flow
+
+* **Hive Initialization:** Initializes Hive on startup using `Hive.initFlutter()` inside `main.dart` before mounting `WalletWaveApp`.
+* **Persistent Transactions:** Saves, updates, and deletes transactions locally so balances and history survive app restarts.
+* **Dashboard Integration:** Connects `DashboardScreen` with persisted local storage while keeping search, edit, and undo workflows responsive.
+
 ## 📂 Project Structure
 
 ```text
 lib/
 ├── data/
-│   └── transactions_data.dart       # Sample transaction data
+│   └── transactions_data.dart       # Sample transaction data / seed helpers
 ├── models/
 │   └── transaction.dart             # Transaction data model
 ├── screens/
@@ -38,7 +45,7 @@ lib/
 │   ├── balance_card.dart            # Gradient balance card with CustomPainter
 │   ├── transaction_search_bar.dart  # Reusable live search bar widget
 │   └── transaction_tile.dart        # Reusable transaction list item
-└── main.dart                        # App entry point and theme configuration
+└── main.dart                        # App entry point, Hive init, and theme configuration
 
 ```
 
@@ -46,6 +53,7 @@ lib/
 
 * **Framework:** Flutter
 * **Language:** Dart
+* **Local Storage:** [hive_flutter](https://pub.dev/packages/hive_flutter)
 * **Icons:** [font_awesome_flutter](https://pub.dev/packages/font_awesome_flutter)
 
 ## 🚀 Getting Started
