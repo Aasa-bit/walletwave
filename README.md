@@ -33,8 +33,13 @@ A modern personal finance dashboard built with Flutter to track balance, income,
 ## 📂 Project Structure
 
 ```text
+
+assets/
+├── animations/
+├── screenshot.png
 lib/
 ├── data/
+│   ├── transaction_repository.dart  # Local storage / Hive persistence layer
 │   └── transactions_data.dart       # Sample transaction data / seed helpers
 ├── models/
 │   └── transaction.dart             # Transaction data model
@@ -46,8 +51,8 @@ lib/
 │   ├── transaction_search_bar.dart  # Reusable live search bar widget
 │   └── transaction_tile.dart        # Reusable transaction list item
 └── main.dart                        # App entry point, Hive init, and theme configuration
-
 ```
+
 
 ## 🛠️ Tech Stack & Packages
 
