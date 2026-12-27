@@ -170,6 +170,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     if (amount == null || amount <= 0) return;
 
     final transaction = Transaction(
+      id: widget.existingTransaction?.id,
       title: _titleController.text.trim(),
       amount: amount,
       category: _selectedCategory,
@@ -440,9 +441,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               // Category Dropdown
               _buildSectionLabel('Category'),
               DropdownButtonFormField<String>(
-                initialValue: _selectedCategory,
+                value: _selectedCategory,
 
-                menuMaxHeight: 160,
+                menuMaxHeight: 300,
                 isExpanded: true,
                 icon: const SizedBox(
                   width: 24,
@@ -565,7 +566,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(18),
                     ),
                   ),
                   child: Text(

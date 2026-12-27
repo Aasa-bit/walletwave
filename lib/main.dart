@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import 'screens/dashboard_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  runApp(const WalletWaveApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class WalletWaveApp extends StatelessWidget {
+  const WalletWaveApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Walletwave',
-      // theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
       debugShowCheckedModeBanner: false,
+      title: 'WalletWave',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: const Color(0xFF4F46E5),
+      ),
       home: const DashboardScreen(),
     );
   }
